@@ -1,0 +1,14 @@
+/home/jabibi/projects/crypt/CryptoLab_DES/bin/Debug/net8.0/CryptoLab_DES
+/home/jabibi/projects/crypt/CryptoLab_DES/bin/Debug/net8.0/CryptoLab_DES.deps.json
+/home/jabibi/projects/crypt/CryptoLab_DES/bin/Debug/net8.0/CryptoLab_DES.runtimeconfig.json
+/home/jabibi/projects/crypt/CryptoLab_DES/bin/Debug/net8.0/CryptoLab_DES.dll
+/home/jabibi/projects/crypt/CryptoLab_DES/bin/Debug/net8.0/CryptoLab_DES.pdb
+/home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/CryptoLab_DES.GeneratedMSBuildEditorConfig.editorconfig
+/home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/CryptoLab_DES.AssemblyInfoInputs.cache
+/home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/CryptoLab_DES.AssemblyInfo.cs
+/home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/CryptoLab_DES.csproj.CoreCompileInputs.cache
+/home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/CryptoLab_DES.dll
+/home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/refint/CryptoLab_DES.dll
+/home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/CryptoLab_DES.pdb
+/home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/CryptoLab_DES.genruntimeconfig.cache
+/home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/ref/CryptoLab_DES.dll
