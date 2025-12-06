@@ -21,28 +21,85 @@ namespace DES
                 Console.WriteLine("4) Decrypt (TripleDES)");
                 Console.WriteLine("5) Encrypt (AES)");
                 Console.WriteLine("6) Decrypt (AES)");
+                Console.WriteLine("7) Generate RSA keys");
+                Console.WriteLine("8) Encrypt (RSA)");
+                Console.WriteLine("9) Decrypt (RSA)");
                 Console.WriteLine("0) Exit");
                 Console.Write("Choose the operation: ");
                 var key = Console.ReadLine();
-
                 if (key == "0") break;
-                if (key == "1")
-                    RunSymmetric(FileAlgorithm.DES, false);
-                else if (key == "2")
-                    RunSymmetric(FileAlgorithm.DES, true);
-                else if (key == "3")
-                    RunSymmetric(FileAlgorithm.TripleDES, false);
-                else if (key == "4")
-                    RunSymmetric(FileAlgorithm.TripleDES, true);
-                else if (key == "5")
-                    RunSymmetric(FileAlgorithm.AES, false);
-                else if (key == "6")
-                    RunSymmetric(FileAlgorithm.AES, true);
-                else
-                    Console.WriteLine("Try again.");
+
+                switch (key)
+                {
+                    case "1": RunSymmetric(FileAlgorithm.DES, false); break;
+                    case "2": RunSymmetric(FileAlgorithm.DES, true); break;
+                    case "3": RunSymmetric(FileAlgorithm.TripleDES, false); break;
+                    case "4": RunSymmetric(FileAlgorithm.TripleDES, true); break;
+                    case "5": RunSymmetric(FileAlgorithm.AES, false); break;
+                    case "6": RunSymmetric(FileAlgorithm.AES, true); break;
+                    case "7": GenerateRSAKeys(); break;
+                    case "8": RSAEncrypt(); break;
+                    case "9": RSADecrypt(); break;
+                    default: Console.WriteLine("Try again."); break;
+                }
 
                 Console.WriteLine();
             }
+        }
+
+        static void GenerateRSAKeys()
+        {
+            using var rsa = new RSACryptoServiceProvider(2048);
+            rsa.PersistKeyInCsp = false;
+
+            string publicKey = rsa.ToXmlString(false);  // public only
+            string privateKey = rsa.ToXmlString(true);  // public + private
+
+            File.WriteAllText("public.key", publicKey);
+            File.WriteAllText("private.key", privateKey);
+
+            Console.WriteLine("RSA key pair generated!");
+            Console.WriteLine("Public key saved to public.key");
+            Console.WriteLine("Private key saved to private.key");
+        }
+
+        static void RSAEncrypt()
+        {
+            if (!File.Exists("public.key"))
+            {
+                Console.WriteLine("Public key not found. Generate keys first.");
+                return;
+            }
+
+            string text = File.ReadAllText("plain.txt");
+            byte[] data = Encoding.UTF8.GetBytes(text);
+
+            using var rsa = new RSACryptoServiceProvider();
+            rsa.PersistKeyInCsp = false;
+            rsa.FromXmlString(File.ReadAllText("public.key"));
+
+            byte[] encrypted = rsa.Encrypt(data, false);
+            File.WriteAllBytes("plain.enc", encrypted);
+            Console.WriteLine("File encrypted using RSA: plain.enc");
+        }
+
+        static void RSADecrypt()
+        {
+            if (!File.Exists("private.key"))
+            {
+                Console.WriteLine("Private key not found. Generate keys first.");
+                return;
+            }
+
+            byte[] encrypted = File.ReadAllBytes("plain.enc");
+
+            using var rsa = new RSACryptoServiceProvider();
+            rsa.PersistKeyInCsp = false;
+            rsa.FromXmlString(File.ReadAllText("private.key"));
+
+            byte[] decrypted = rsa.Decrypt(encrypted, false);
+            File.WriteAllText("plain.dec.txt", Encoding.UTF8.GetString(decrypted));
+            Console.WriteLine("File decrypted using RSA: plain.dec.txt");
         }
 
         static void RunSymmetric(FileAlgorithm alg, bool decryptMode)

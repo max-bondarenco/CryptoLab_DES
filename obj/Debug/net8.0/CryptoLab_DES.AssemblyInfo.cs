@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CryptoLab_DES")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+23840baa9f79144ea75113ed56d5107c5ebf87c6")]
 [assembly: System.Reflection.AssemblyProductAttribute("CryptoLab_DES")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CryptoLab_DES")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

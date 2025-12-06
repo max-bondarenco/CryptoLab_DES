@@ -12,3 +12,4 @@
 /home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/CryptoLab_DES.pdb
 /home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/CryptoLab_DES.genruntimeconfig.cache
 /home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/ref/CryptoLab_DES.dll
+/home/jabibi/projects/crypt/CryptoLab_DES/obj/Debug/net8.0/CryptoLab_DES.sourcelink.json
